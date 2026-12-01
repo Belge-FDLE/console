@@ -19,7 +19,10 @@ const useDeleteAction = (kindObj: K8sModel, resource: K8sResourceKind) => {
         id: 'delete-project',
         label: t('Delete {{label}}', { label: t(kindObj.labelKey) }),
         cta: launchDeleteModal,
-        accessReview: asAccessReview(kindObj, resource, 'delete'),
+        accessReview: {
+          ...asAccessReview(kindObj, resource, 'delete'),
+          namespace: resource.metadata.name,
+        },
       }),
     }),
     // missing launchDeleteModal dependency, that causes max depth exceeded error
